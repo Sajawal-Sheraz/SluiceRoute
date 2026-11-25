@@ -121,7 +121,7 @@ func Default() Config {
 			Store:          StoreMemory,
 			TTL:            24 * time.Hour,
 			MaxEntries:     10_000,
-			Similarity:     0.94,
+			Similarity:     0.90,
 			MaxTemperature: 0.7,
 			Embedder:       Embedder{Timeout: 2 * time.Second},
 		},

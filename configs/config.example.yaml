@@ -36,7 +36,7 @@ cache:
   store: memory           # memory | redis
   ttl: 24h
   max_entries: 10000
-  similarity: 0.94
+  similarity: 0.90        # see benchmarks/cacheeval before changing
   max_temperature: 0.7
   redis_url: redis://localhost:6379/0
   embedder:
