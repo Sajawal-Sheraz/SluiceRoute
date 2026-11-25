@@ -186,6 +186,10 @@ type Delta struct {
 	Role      string          `json:"role,omitempty"`
 	Content   string          `json:"content,omitempty"`
 	ToolCalls json.RawMessage `json:"tool_calls,omitempty"`
+	// Reasoning models stream their thinking separately from the answer:
+	// Ollama and OpenRouter use "reasoning", DeepSeek and vLLM "reasoning_content".
+	Reasoning        string `json:"reasoning,omitempty"`
+	ReasoningContent string `json:"reasoning_content,omitempty"`
 }
 
 // ErrorBody is the OpenAI error envelope.

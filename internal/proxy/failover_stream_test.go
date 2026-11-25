@@ -126,6 +126,35 @@ func TestRoleOnlyChunkDoesNotCountAsFirstToken(t *testing.T) {
 	}
 }
 
+func TestReasoningCountsAsFirstToken(t *testing.T) {
+	for _, field := range []string{"reasoning", "reasoning_content"} {
+		t.Run(field, func(t *testing.T) {
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				_, _ = io.Copy(io.Discard, r.Body)
+				openai.SetStreamHeaders(w.Header())
+				_ = openai.WriteEvent(w, []byte(`{"choices":[{"index":0,"delta":{"role":"assistant","content":""}}]}`))
+				_ = openai.WriteEvent(w, []byte(`{"choices":[{"index":0,"delta":{"content":"","`+field+`":"Okay"}}]}`))
+				// The visible answer starts long after the TTFT deadline.
+				time.Sleep(300 * time.Millisecond)
+				_ = openai.WriteEvent(w, []byte(`{"choices":[{"index":0,"delta":{"content":"Hi"},"finish_reason":"stop"}]}`))
+				_ = openai.WriteEvent(w, []byte(openai.Done))
+			}))
+			defer srv.Close()
+			up := Upstream{
+				Provider: config.Provider{Name: "thinker", BaseURL: srv.URL, Model: "m"},
+				Breaker:  breaker.New(testBreaker, nil),
+			}
+			s, attempts, err := newDialer().OpenStream(context.Background(), streamReq(t, true), []Upstream{up})
+			if err != nil {
+				t.Fatalf("a model that is thinking is not stalled: %v %+v", err, attempts)
+			}
+			if got, err := drain(t, s); err != nil || got != "Hi" {
+				t.Errorf("got %q, %v", got, err)
+			}
+		})
+	}
+}
+
 func TestPrefixKeepsRoleChunk(t *testing.T) {
 	f := newFake(t, "only", chaos.Config{})
 	s, _, err := newDialer().OpenStream(context.Background(), streamReq(t, true), chain(f))

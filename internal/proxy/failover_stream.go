@@ -216,16 +216,17 @@ func (d *Dialer) tryStream(parent context.Context, req *openai.ChatRequest, up U
 	}, a, nil
 }
 
-// hasFirstToken reports whether a chunk carries generated output: text, a tool
-// call or a finish reason. A role-only opening chunk does not count, because a
-// provider can send it and then stall.
+// hasFirstToken reports whether a chunk carries generated output: text,
+// reasoning, a tool call or a finish reason. A role-only opening chunk does not
+// count, because a provider can send it and then stall.
 func hasFirstToken(data []byte) bool {
 	var c openai.Chunk
 	if err := json.Unmarshal(data, &c); err != nil {
 		return false
 	}
 	for _, ch := range c.Choices {
-		if ch.Delta.Content != "" || len(ch.Delta.ToolCalls) > 0 ||
+		d := ch.Delta
+		if d.Content != "" || d.Reasoning != "" || d.ReasoningContent != "" || len(d.ToolCalls) > 0 ||
 			(ch.FinishReason != nil && *ch.FinishReason != "") {
 			return true
 		}
