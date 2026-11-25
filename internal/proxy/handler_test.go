@@ -306,3 +306,29 @@ func TestCost(t *testing.T) {
 		t.Errorf("cost = %v, want 4.5", got)
 	}
 }
+
+func TestUsageChunkOnlyWhenRequested(t *testing.T) {
+	e := newEnv(t, config.CacheOff)
+	count := func(b string) int {
+		resp := e.post(t, b)
+		defer resp.Body.Close()
+		n := 0
+		r := openai.NewEventReader(resp.Body)
+		for {
+			d, err := r.Next()
+			if err != nil || string(d) == openai.Done {
+				return n
+			}
+			if openai.IsUsageOnly(d) {
+				n++
+			}
+		}
+	}
+	if n := count(body(easy, true)); n != 0 {
+		t.Errorf("client did not ask for usage but got %d usage chunks", n)
+	}
+	withUsage := strings.Replace(body(easy, true), `"stream":true`, `"stream":true,"stream_options":{"include_usage":true}`, 1)
+	if n := count(withUsage); n != 1 {
+		t.Errorf("client asked for usage, got %d usage chunks", n)
+	}
+}

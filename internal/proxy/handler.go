@@ -201,6 +201,7 @@ func (h *Handler) serveStream(w http.ResponseWriter, r *http.Request, req *opena
 	openai.SetStreamHeaders(w.Header())
 	w.WriteHeader(http.StatusOK)
 
+	wantsUsage := req.WantsUsage()
 	var acc openai.Accumulator
 	for _, ev := range s.Prefix {
 		acc.Add(ev)
@@ -227,6 +228,9 @@ func (h *Handler) serveStream(w http.ResponseWriter, r *http.Request, req *opena
 			break
 		}
 		acc.Add(ev)
+		if !wantsUsage && openai.IsUsageOnly(ev) {
+			continue // requested for cost accounting, not by the client
+		}
 		if openai.WriteEvent(w, ev) != nil {
 			rec.clientGone = true
 			return

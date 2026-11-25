@@ -146,3 +146,35 @@ func TestEstimateTokens(t *testing.T) {
 		t.Error("estimate wrong")
 	}
 }
+
+func TestStreamBodyRequestsUsage(t *testing.T) {
+	req, _ := ParseChatRequest([]byte(`{"messages":[{"role":"user","content":"x"}],"stream":true}`))
+	if req.WantsUsage() {
+		t.Error("client did not ask for usage")
+	}
+	out, _ := req.Body("m")
+	if !bytes.Contains(out, []byte(`"stream_options":{"include_usage":true}`)) {
+		t.Errorf("upstream body should request usage: %s", out)
+	}
+
+	req, _ = ParseChatRequest([]byte(`{"messages":[{"role":"user","content":"x"}],"stream":true,` +
+		`"stream_options":{"include_usage":true,"continuous_usage_stats":false}}`))
+	out, _ = req.Body("m")
+	if !req.WantsUsage() || !bytes.Contains(out, []byte(`"continuous_usage_stats":false`)) {
+		t.Errorf("client stream_options must be kept: %s", out)
+	}
+
+	req, _ = ParseChatRequest([]byte(`{"messages":[{"role":"user","content":"x"}]}`))
+	if out, _ = req.Body("m"); bytes.Contains(out, []byte("stream_options")) {
+		t.Error("non-streaming requests must not get stream_options")
+	}
+}
+
+func TestIsUsageOnly(t *testing.T) {
+	if !IsUsageOnly([]byte(`{"choices":[],"usage":{"prompt_tokens":1,"completion_tokens":2,"total_tokens":3}}`)) {
+		t.Error("usage chunk not detected")
+	}
+	if IsUsageOnly([]byte(`{"choices":[{"index":0,"delta":{"content":"x"}}],"usage":{"total_tokens":3}}`)) {
+		t.Error("a content chunk is not usage-only")
+	}
+}

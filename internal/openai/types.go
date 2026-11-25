@@ -119,9 +119,22 @@ func (r *ChatRequest) LastUserIndex() int {
 	return -1
 }
 
-// Body returns the request JSON with the model replaced.
+// WantsUsage reports whether a streaming client asked for the final usage
+// chunk via stream_options.include_usage.
+func (r *ChatRequest) WantsUsage() bool {
+	var opts struct {
+		IncludeUsage bool `json:"include_usage"`
+	}
+	raw, ok := r.Raw["stream_options"]
+	return ok && json.Unmarshal(raw, &opts) == nil && opts.IncludeUsage
+}
+
+// Body returns the request JSON with the model replaced. For streaming
+// requests it also asks the upstream for a usage chunk, so cost accounting
+// uses real token counts; Stream callers strip that chunk again if the client
+// did not ask for it.
 func (r *ChatRequest) Body(model string) ([]byte, error) {
-	out := make(map[string]json.RawMessage, len(r.Raw))
+	out := make(map[string]json.RawMessage, len(r.Raw)+1)
 	for k, v := range r.Raw {
 		out[k] = v
 	}
@@ -130,7 +143,24 @@ func (r *ChatRequest) Body(model string) ([]byte, error) {
 		return nil, err
 	}
 	out["model"] = m
+	if r.Stream {
+		opts := map[string]json.RawMessage{}
+		if raw, ok := r.Raw["stream_options"]; ok {
+			_ = json.Unmarshal(raw, &opts)
+		}
+		opts["include_usage"] = json.RawMessage("true")
+		if out["stream_options"], err = json.Marshal(opts); err != nil {
+			return nil, err
+		}
+	}
 	return json.Marshal(out)
+}
+
+// IsUsageOnly reports whether a chunk carries usage and no choices: the extra
+// final chunk sent when include_usage is set.
+func IsUsageOnly(data []byte) bool {
+	var c Chunk
+	return json.Unmarshal(data, &c) == nil && c.Usage != nil && len(c.Choices) == 0
 }
 
 // Usage is token accounting reported by the upstream.
