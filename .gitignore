@@ -1,0 +1,22 @@
+# Binaries
+/bin/
+/dist/
+*.exe
+*.test
+
+# Test and benchmark output
+*.out
+coverage.*
+/benchmarks/results/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+/config.yaml
+
+# Editors and OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
