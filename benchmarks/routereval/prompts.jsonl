@@ -1,0 +1,50 @@
+{"tier": "fast", "prompt": "What year did the Berlin Wall fall?"}
+{"tier": "fast", "prompt": "Translate 'where is the train station' into German."}
+{"tier": "fast", "prompt": "Is this review positive or negative? 'Absolutely loved it, would buy again.'"}
+{"tier": "fast", "prompt": "Extract the phone number from: 'Call us at +1 415 555 0100 between 9 and 5.'"}
+{"tier": "fast", "prompt": "What is the square root of 144?"}
+{"tier": "fast", "prompt": "Spell 'necessary' correctly."}
+{"tier": "fast", "prompt": "What does RAM stand for?"}
+{"tier": "fast", "prompt": "Give me a synonym for 'happy'."}
+{"tier": "fast", "prompt": "Convert 3 hours into minutes."}
+{"tier": "fast", "prompt": "Who painted the Mona Lisa?"}
+{"tier": "fast", "prompt": "What is a design pattern?"}
+{"tier": "fast", "prompt": "Correct the spelling: 'recieve the pakage'."}
+{"tier": "fast", "prompt": "What is the currency of Japan?"}
+{"tier": "fast", "prompt": "Summarize in one sentence: 'The meeting was moved from Tuesday to Thursday because the client is travelling.'"}
+{"tier": "fast", "prompt": "Is 17 a prime number? Yes or no."}
+{"tier": "fast", "prompt": "What is the file extension for Python scripts?"}
+{"tier": "fast", "prompt": "Name the largest ocean on Earth."}
+{"tier": "fast", "prompt": "What does JSON stand for?"}
+{"tier": "fast", "prompt": "Make this sentence formal: 'Hey, can u send the file?'"}
+{"tier": "fast", "prompt": "How many continents are there?"}
+{"tier": "fast", "prompt": "What is the freezing point of water in Fahrenheit?"}
+{"tier": "fast", "prompt": "Classify this ticket as billing, technical or other: 'I was charged twice this month.'"}
+{"tier": "fast", "prompt": "What is the past tense of 'run'?"}
+{"tier": "fast", "prompt": "Which language is spoken in Brazil?"}
+{"tier": "fast", "prompt": "What is the time complexity of looking up a key in a hash map?"}
+{"tier": "frontier", "prompt": "Implement a trie in Python with insert, search and prefix matching."}
+{"tier": "frontier", "prompt": "Write a Go HTTP middleware that rate limits requests per client IP."}
+{"tier": "frontier", "prompt": "Write a SQL query that finds users who placed orders in three consecutive months."}
+{"tier": "frontier", "prompt": "Design a URL shortener that handles 10,000 writes per second."}
+{"tier": "frontier", "prompt": "Debug this: my React component re-renders forever after I added a useEffect that sets state."}
+{"tier": "frontier", "prompt": "Refactor a 500-line function that mixes parsing, validation and database writes. What steps would you take?"}
+{"tier": "frontier", "prompt": "Prove that the square root of 2 is irrational."}
+{"tier": "frontier", "prompt": "Explain step by step how garbage collection works in the JVM."}
+{"tier": "frontier", "prompt": "Analyze the trade-offs between REST and gRPC for internal services."}
+{"tier": "frontier", "prompt": "Compare Kafka and RabbitMQ for an event-driven order system and recommend one."}
+{"tier": "frontier", "prompt": "Write a function that detects a cycle in a linked list and explain why it works."}
+{"tier": "frontier", "prompt": "Implement Dijkstra's algorithm in JavaScript and explain its complexity."}
+{"tier": "frontier", "prompt": "Explain why my Postgres query is slow when filtering on a JSONB field, and how to index it."}
+{"tier": "frontier", "prompt": "Design a schema for a multi-tenant SaaS app with users, teams, roles and billing."}
+{"tier": "frontier", "prompt": "Write unit tests for a function that validates IBAN numbers, covering edge cases."}
+{"tier": "frontier", "prompt": "Optimize this Python loop that builds a string with += inside a loop over a million rows."}
+{"tier": "frontier", "prompt": "Explain how the Raft consensus algorithm elects a leader, step by step."}
+{"tier": "frontier", "prompt": "Derive the formula for the sum of a geometric series."}
+{"tier": "frontier", "prompt": "Write a bash script that backs up a directory, keeps the last 7 backups and logs failures."}
+{"tier": "frontier", "prompt": "Compare event sourcing with CRUD for a banking ledger and discuss consistency guarantees."}
+{"tier": "frontier", "prompt": "Implement a debounce function in TypeScript with leading and trailing options."}
+{"tier": "frontier", "prompt": "Architect a notification system that sends email, SMS and push with retries."}
+{"tier": "frontier", "prompt": "Find the bug: a Java service leaks threads every time a request times out."}
+{"tier": "frontier", "prompt": "Write a Dockerfile for a Node app with a multi-stage build and explain each stage."}
+{"tier": "frontier", "prompt": "Explain the difference between processes and threads, and when to use each in Python, with examples."}
