@@ -15,6 +15,7 @@ linters:
       exclude-functions:
         - (io.Closer).Close
         - (io.ReadCloser).Close
+        - (*os.File).Close
     revive:
       rules:
         - name: exported

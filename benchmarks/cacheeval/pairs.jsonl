@@ -1,0 +1,80 @@
+{"a": "How do I reset my password?", "b": "What are the steps to reset my password?", "same": true, "kind": "paraphrase"}
+{"a": "How do I reset my API key?", "b": "Steps to regenerate my API key", "same": true, "kind": "paraphrase"}
+{"a": "What is your refund policy?", "b": "Can I get a refund?", "same": true, "kind": "paraphrase"}
+{"a": "How long does shipping take?", "b": "How many days until my package arrives?", "same": true, "kind": "paraphrase"}
+{"a": "Do you ship internationally?", "b": "Can you deliver to other countries?", "same": true, "kind": "paraphrase"}
+{"a": "How do I cancel my subscription?", "b": "How can I cancel my subscription?", "same": true, "kind": "paraphrase"}
+{"a": "What payment methods do you accept?", "b": "Which payment options can I use?", "same": true, "kind": "paraphrase"}
+{"a": "How do I change my email address?", "b": "How can I update the email on my account?", "same": true, "kind": "paraphrase"}
+{"a": "Where can I download my invoice?", "b": "How do I get a copy of my invoice?", "same": true, "kind": "paraphrase"}
+{"a": "Is there a free trial?", "b": "Do you offer a free trial?", "same": true, "kind": "paraphrase"}
+{"a": "How do I contact support?", "b": "What is the best way to reach customer support?", "same": true, "kind": "paraphrase"}
+{"a": "Can I change my username?", "b": "Is it possible to change my username?", "same": true, "kind": "paraphrase"}
+{"a": "How do I enable two-factor authentication?", "b": "How can I turn on two-factor authentication?", "same": true, "kind": "paraphrase"}
+{"a": "What are your opening hours?", "b": "When are you open?", "same": true, "kind": "paraphrase"}
+{"a": "How do I delete my account?", "b": "How can I permanently delete my account?", "same": true, "kind": "paraphrase"}
+{"a": "Why was my card declined?", "b": "My card got declined, why?", "same": true, "kind": "paraphrase"}
+{"a": "How do I export my data?", "b": "How can I download all my data?", "same": true, "kind": "paraphrase"}
+{"a": "Can I upgrade my plan later?", "b": "Is it possible to upgrade my plan at a later time?", "same": true, "kind": "paraphrase"}
+{"a": "What is a REST API?", "b": "Explain what a REST API is.", "same": true, "kind": "paraphrase"}
+{"a": "What does HTTP 404 mean?", "b": "What is a 404 error?", "same": true, "kind": "paraphrase"}
+{"a": "How do I install Python on Windows?", "b": "Steps to install Python on Windows", "same": true, "kind": "paraphrase"}
+{"a": "What is the difference between TCP and UDP?", "b": "How does TCP differ from UDP?", "same": true, "kind": "paraphrase"}
+{"a": "How do I undo the last git commit?", "b": "How can I revert my most recent git commit?", "same": true, "kind": "paraphrase"}
+{"a": "What is the capital of Australia?", "b": "Which city is the capital of Australia?", "same": true, "kind": "paraphrase"}
+{"a": "Translate 'thank you' into Spanish.", "b": "How do you say 'thank you' in Spanish?", "same": true, "kind": "paraphrase"}
+{"a": "Summarize the plot of Romeo and Juliet.", "b": "Give me a summary of the Romeo and Juliet plot.", "same": true, "kind": "paraphrase"}
+{"a": "What is machine learning?", "b": "Explain machine learning.", "same": true, "kind": "paraphrase"}
+{"a": "How do I center a div in CSS?", "b": "How can I center a div using CSS?", "same": true, "kind": "paraphrase"}
+{"a": "How do I add a team member to my workspace?", "b": "How can I invite a colleague to my workspace?", "same": true, "kind": "paraphrase"}
+{"a": "What file formats can I upload?", "b": "Which file types are supported for upload?", "same": true, "kind": "paraphrase"}
+{"a": "Is my data encrypted?", "b": "Do you encrypt my data?", "same": true, "kind": "paraphrase"}
+{"a": "How do I reset my router?", "b": "What are the steps to reset my router?", "same": true, "kind": "paraphrase"}
+{"a": "What is your return window?", "b": "How many days do I have to return an item?", "same": true, "kind": "paraphrase"}
+{"a": "Can I pay with PayPal?", "b": "Do you accept PayPal?", "same": true, "kind": "paraphrase"}
+{"a": "How do I track my order?", "b": "Where can I track my order?", "same": true, "kind": "paraphrase"}
+{"a": "What is Docker?", "b": "Explain what Docker is.", "same": true, "kind": "paraphrase"}
+{"a": "How do I list files in Linux?", "b": "Which command lists files in Linux?", "same": true, "kind": "paraphrase"}
+{"a": "What is the boiling point of water?", "b": "At what temperature does water boil?", "same": true, "kind": "paraphrase"}
+{"a": "How do I merge two dictionaries in Python?", "b": "How can I combine two dicts in Python?", "same": true, "kind": "paraphrase"}
+{"a": "What time zone are your support hours in?", "b": "Which time zone are support hours listed in?", "same": true, "kind": "paraphrase"}
+{"a": "Show revenue for Q3", "b": "Show revenue for Q4", "same": false, "kind": "number"}
+{"a": "Convert 5 km to miles", "b": "Convert 50 km to miles", "same": false, "kind": "number"}
+{"a": "What is 15% of 200?", "b": "What is 25% of 200?", "same": false, "kind": "number"}
+{"a": "Summarize the 2023 annual report", "b": "Summarize the 2024 annual report", "same": false, "kind": "number"}
+{"a": "Book a table for 2 people", "b": "Book a table for 6 people", "same": false, "kind": "number"}
+{"a": "What happened in 1914?", "b": "What happened in 1918?", "same": false, "kind": "number"}
+{"a": "Is Python 2 still supported?", "b": "Is Python 3 still supported?", "same": false, "kind": "number"}
+{"a": "Give me 3 tips for better sleep", "b": "Give me 10 tips for better sleep", "same": false, "kind": "number"}
+{"a": "What is the status of order 1042?", "b": "What is the status of order 1043?", "same": false, "kind": "number"}
+{"a": "Explain HTTP status 401", "b": "Explain HTTP status 403", "same": false, "kind": "number"}
+{"a": "Cancel my order", "b": "Don't cancel my order", "same": false, "kind": "negation"}
+{"a": "Should I take this medicine with food?", "b": "Should I not take this medicine with food?", "same": false, "kind": "negation"}
+{"a": "Which foods contain gluten?", "b": "Which foods don't contain gluten?", "same": false, "kind": "negation"}
+{"a": "List countries that use the euro", "b": "List countries that do not use the euro", "same": false, "kind": "negation"}
+{"a": "Can I use this lens with a tripod?", "b": "Can I use this lens without a tripod?", "same": false, "kind": "negation"}
+{"a": "Why does my code compile?", "b": "Why doesn't my code compile?", "same": false, "kind": "negation"}
+{"a": "Is this vegan?", "b": "Is this not vegan?", "same": false, "kind": "negation"}
+{"a": "How do I enable two-factor authentication?", "b": "How do I disable two-factor authentication?", "same": false, "kind": "opposite"}
+{"a": "How do I add a user to the group?", "b": "How do I remove a user from the group?", "same": false, "kind": "opposite"}
+{"a": "How do I increase the font size?", "b": "How do I decrease the font size?", "same": false, "kind": "opposite"}
+{"a": "What happened before the war?", "b": "What happened after the war?", "same": false, "kind": "opposite"}
+{"a": "How do I encrypt a file?", "b": "How do I decrypt a file?", "same": false, "kind": "opposite"}
+{"a": "How do I upload a file?", "b": "How do I download a file?", "same": false, "kind": "opposite"}
+{"a": "What is the highest mountain in Europe?", "b": "What is the lowest point in Europe?", "same": false, "kind": "opposite"}
+{"a": "Should I buy Tesla stock?", "b": "Should I sell Tesla stock?", "same": false, "kind": "opposite"}
+{"a": "How do I import a CSV in Excel?", "b": "How do I export a CSV in Excel?", "same": false, "kind": "opposite"}
+{"a": "What is the capital of Austria?", "b": "What is the capital of Australia?", "same": false, "kind": "entity"}
+{"a": "What is the weather in Paris?", "b": "What is the weather in London?", "same": false, "kind": "entity"}
+{"a": "How do I install Python on Windows?", "b": "How do I install Python on macOS?", "same": false, "kind": "entity"}
+{"a": "Translate 'thank you' into Spanish.", "b": "Translate 'thank you' into German.", "same": false, "kind": "entity"}
+{"a": "Who wrote Hamlet?", "b": "Who wrote Macbeth?", "same": false, "kind": "entity"}
+{"a": "How do I reverse a list in Python?", "b": "How do I reverse a list in JavaScript?", "same": false, "kind": "entity"}
+{"a": "What is the population of Canada?", "b": "What is the population of Mexico?", "same": false, "kind": "entity"}
+{"a": "Summarize the plot of Romeo and Juliet.", "b": "Summarize the plot of Hamlet.", "same": false, "kind": "entity"}
+{"a": "How do I reset my iPhone?", "b": "How do I reset my Android phone?", "same": false, "kind": "entity"}
+{"a": "What are the symptoms of flu?", "b": "What are the symptoms of COVID?", "same": false, "kind": "entity"}
+{"a": "Explain the TCP handshake", "b": "Explain the TLS handshake", "same": false, "kind": "entity"}
+{"a": "What is the price of the Pro plan?", "b": "What is the price of the Team plan?", "same": false, "kind": "entity"}
+{"a": "How do I connect to MySQL from Go?", "b": "How do I connect to Postgres from Go?", "same": false, "kind": "entity"}
+{"a": "Who is the CEO of Microsoft?", "b": "Who is the CEO of Google?", "same": false, "kind": "entity"}
