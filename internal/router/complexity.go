@@ -20,8 +20,9 @@ const (
 	weightMediumPrompt = 0.25
 	weightCode         = 0.35
 	weightSchema       = 0.25
+	weightTask         = 0.55 // one generation or problem-solving task is enough
 	weightReasoning    = 0.3
-	weightExtraMarker  = 0.1
+	weightExtraMarker  = 0.2 // two reasoning cues together reach the threshold
 	maxExtraMarkers    = 2
 	weightMultiPart    = 0.2
 	weightTools        = 0.3
@@ -51,8 +52,10 @@ func New(cfg config.Router) *Router { return &Router{cfg: cfg} }
 var (
 	codeFence = regexp.MustCompile("```")
 	schemaRe  = regexp.MustCompile(`(?i)\b(create\s+table|select\s+.+\s+from|json\s+schema|"\$schema"|"properties"\s*:|interface\s+\w+\s*\{|type\s+\w+\s+struct)`)
-	// Each marker suggests multi-step reasoning or generation.
-	reasoningRe = regexp.MustCompile(`(?i)\b(step[- ]by[- ]step|prove|derive|trade-?offs?|compare|analy[sz]e|design(s|ing)?|architect\w*|refactor|debug|optimi[sz]e|explain why|implement|write (a|an|the) (function|program|class|script|query|test)|algorithm|complexity|concurren\w+|edge cases?)\b`)
+	// A task marker asks the model to produce or fix something non-trivial.
+	taskRe = regexp.MustCompile(`(?i)\b(implement|write\b[^.?!\n]{0,40}?\b(function|program|class|script|query|tests?|middleware|dockerfile|module|parser|service|api|algorithm)|design|architect|refactor|debug|find the bug|fix (the|this|my) (bug|code)|prove|derive|optimi[sz]e)\b`)
+	// A reasoning marker asks for analysis; one alone is often a simple question.
+	reasoningRe = regexp.MustCompile(`(?i)\b(step[- ]by[- ]step|trade-?offs?|compare|analy[sz]e|explain (why|how)|difference between|pros and cons|when to use|recommend|discuss|with examples?|edge cases?|algorithm|complexity|concurren\w+|consistency)\b`)
 	simpleRe    = regexp.MustCompile(`(?i)^\s*(translate|classify|extract|summari[sz]e|rewrite|fix the (typo|grammar)|what is|what's|who is|define|convert|format|list)\b|\b(yes or no|one word|one sentence)\b`)
 	listItemRe  = regexp.MustCompile(`(?m)^\s*(\d+[.)]|[-*])\s+\S`)
 )
@@ -103,6 +106,9 @@ func (r *Router) Score(req *openai.ChatRequest) (float64, []string) {
 	}
 	if schemaRe.MatchString(text) {
 		add(weightSchema, "schema")
+	}
+	if task := taskRe.FindString(last); task != "" {
+		add(weightTask, "task:"+strings.ToLower(strings.Fields(task)[0]))
 	}
 	if markers := distinct(reasoningRe.FindAllString(last, -1)); len(markers) > 0 {
 		add(weightReasoning, "reasoning:"+markers[0])

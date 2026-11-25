@@ -48,6 +48,11 @@ func TestRouting(t *testing.T) {
 		{"implementation", "Implement an LRU cache in Go and analyze the time complexity of each operation.", config.TierFrontier},
 		{"code review", "Refactor this function and explain why it deadlocks:\n```go\nfunc f() { mu.Lock(); g() }\n```", config.TierFrontier},
 		{"multi part", "Design a rate limiter.\n1. Pick an algorithm\n2. Handle bursts\n3. Make it distributed", config.TierFrontier},
+		{"single task verb", "Implement a trie in Python.", config.TierFrontier},
+		{"write a script", "Write a bash script that rotates log files.", config.TierFrontier},
+		{"two reasoning cues", "Compare Redis and Memcached and recommend one.", config.TierFrontier},
+		{"one reasoning cue", "What is the time complexity of a hash map lookup?", config.TierFast},
+		{"rewrite is not write", "Rewrite this more politely: 'Send me the report now.'", config.TierFast},
 		{"sql", "Optimize this query: SELECT * FROM orders o JOIN users u ON u.id = o.user_id WHERE u.country = 'CA'", config.TierFrontier},
 	}
 	r := newRouter()
@@ -82,8 +87,8 @@ func TestForcedTier(t *testing.T) {
 
 func TestReasonsExplainScore(t *testing.T) {
 	d := newRouter().Route(chat(t, `"tools":[{"type":"function","function":{"name":"f"}}]`,
-		"Compare these two designs and debug the failing one."), "")
-	want := []string{"reasoning:compare", "reasoning:designs", "reasoning:debug", "tools"}
+		"Compare these two approaches step by step."), "")
+	want := []string{"reasoning:compare", "reasoning:step by step", "tools"}
 	if strings.Join(d.Reasons, ",") != strings.Join(want, ",") {
 		t.Errorf("reasons = %v, want %v", d.Reasons, want)
 	}
