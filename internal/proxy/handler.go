@@ -19,6 +19,7 @@ import (
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/breaker"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/cache"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/config"
+	"github.com/Sajawal-Sheraz/SluiceRoute/internal/metrics"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/openai"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/router"
 )
@@ -48,7 +49,8 @@ type Options struct {
 	Router   *router.Router
 	Dialer   *Dialer
 	Breakers *breaker.Set
-	Cache    *cache.Cache // nil disables caching
+	Cache    *cache.Cache     // nil disables caching
+	Metrics  *metrics.Metrics // nil disables metrics
 	Logger   *slog.Logger
 }
 
@@ -59,6 +61,7 @@ type Handler struct {
 	dialer   *Dialer
 	breakers *breaker.Set
 	cache    *cache.Cache
+	metrics  *metrics.Metrics
 	log      *slog.Logger
 	chains   map[string][]Upstream
 	baseline config.Provider
@@ -74,6 +77,7 @@ func New(o Options) *Handler {
 		dialer:   o.Dialer,
 		breakers: o.Breakers,
 		cache:    o.Cache,
+		metrics:  o.Metrics,
 		log:      o.Logger,
 		chains:   map[string][]Upstream{},
 	}
@@ -99,6 +103,9 @@ func (h *Handler) Routes() http.Handler {
 	mux.HandleFunc("POST /v1/chat/completions", h.chat)
 	mux.HandleFunc("GET /v1/models", h.models)
 	mux.HandleFunc("GET /healthz", h.health)
+	if h.metrics != nil {
+		mux.Handle("GET /metrics", h.metrics.Handler())
+	}
 	return mux
 }
 
@@ -442,6 +449,33 @@ func (h *Handler) logRequest(rec *record) {
 		level = slog.LevelWarn
 	}
 	h.log.Log(context.Background(), level, "request", attrs...)
+
+	detail := rec.cache.Reason
+	if rec.cache.Status == cache.Hit {
+		detail = rec.cache.Kind
+	}
+	attempts := make([]metrics.Attempt, len(rec.attempts))
+	for i, a := range rec.attempts {
+		attempts[i] = metrics.Attempt{Provider: a.Provider, Outcome: a.Outcome}
+	}
+	h.metrics.Observe(metrics.Request{
+		Tier:             tier,
+		Provider:         rec.provider,
+		Cache:            rec.cache.Status,
+		CacheDetail:      detail,
+		Status:           rec.status,
+		TTFT:             rec.ttft,
+		Attempts:         attempts,
+		Failover:         rec.provider != "" && len(rec.attempts) > 1,
+		MidStream:        rec.midStream,
+		Routed:           rec.decision.Tier != "" && !rec.decision.Forced,
+		Score:            rec.decision.Score,
+		PromptTokens:     rec.usage.PromptTokens,
+		CompletionTokens: rec.usage.CompletionTokens,
+		CostUSD:          rec.costUSD,
+		BaselineUSD:      rec.baselineUSD,
+		Upstream:         rec.cache.Status != cache.Hit && rec.provider != "",
+	})
 }
 
 func (h *Handler) models(w http.ResponseWriter, _ *http.Request) {

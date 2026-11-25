@@ -14,6 +14,7 @@ import (
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/cache"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/chaos"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/config"
+	"github.com/Sajawal-Sheraz/SluiceRoute/internal/metrics"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/openai"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/router"
 )
@@ -65,6 +66,7 @@ func newEnv(t *testing.T, cacheMode string) *env {
 		Dialer:   &Dialer{Client: NewHTTPClient(), TTFTTimeout: cfg.TTFTTimeout, RequestTimeout: cfg.RequestTimeout},
 		Breakers: breaker.NewSet(cfg.Breaker, []string{"small", "large", "backup"}, nil),
 		Cache:    c,
+		Metrics:  metrics.New(),
 	})
 	e.server = httptest.NewServer(e.handler.Routes())
 	t.Cleanup(e.server.Close)
@@ -330,5 +332,24 @@ func TestUsageChunkOnlyWhenRequested(t *testing.T) {
 	withUsage := strings.Replace(body(easy, true), `"stream":true`, `"stream":true,"stream_options":{"include_usage":true}`, 1)
 	if n := count(withUsage); n != 1 {
 		t.Errorf("client asked for usage, got %d usage chunks", n)
+	}
+}
+
+func TestMetricsEndpoint(t *testing.T) {
+	e := newEnv(t, config.CacheOff)
+	e.small.Script(chaos.RateLimit)
+	resp := e.post(t, body(easy, false))
+	resp.Body.Close()
+	resp = e.get(t, "/metrics")
+	b, _ := io.ReadAll(resp.Body)
+	resp.Body.Close()
+	for _, want := range []string{
+		`sluice_failovers_total{tier="fast"} 1`,
+		`sluice_upstream_attempts_total{outcome="bad_status",provider="small"} 1`,
+		"sluice_saved_usd_total",
+	} {
+		if !strings.Contains(string(b), want) {
+			t.Errorf("metrics missing %q", want)
+		}
 	}
 }

@@ -16,6 +16,7 @@ import (
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/breaker"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/cache"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/config"
+	"github.com/Sajawal-Sheraz/SluiceRoute/internal/metrics"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/proxy"
 	"github.com/Sajawal-Sheraz/SluiceRoute/internal/router"
 )
@@ -61,9 +62,12 @@ func run() error {
 	for i, p := range cfg.Providers {
 		names[i] = p.Name
 	}
+	m := metrics.New()
 	breakers := breaker.NewSet(cfg.Breaker, names, nil)
 	for _, n := range names {
+		m.BreakerState(n, int(breaker.Closed))
 		breakers.Get(n).OnChange(func(s breaker.State) {
+			m.BreakerState(n, int(s))
 			log.Warn("circuit breaker changed state", "provider", n, "state", s.String())
 		})
 	}
@@ -80,6 +84,7 @@ func run() error {
 		Dialer:   &proxy.Dialer{Client: client, TTFTTimeout: cfg.TTFTTimeout, RequestTimeout: cfg.RequestTimeout},
 		Breakers: breakers,
 		Cache:    c,
+		Metrics:  m,
 		Logger:   log,
 	})
 
