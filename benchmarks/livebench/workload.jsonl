@@ -1,0 +1,44 @@
+{"id": "s1", "kind": "simple", "prompt": "What does HTTP status 404 mean?"}
+{"id": "s2", "kind": "simple", "prompt": "Translate 'good morning' into French."}
+{"id": "s3", "kind": "simple", "prompt": "Classify the sentiment of this review as positive or negative: 'The delivery was late and the box was damaged.'"}
+{"id": "s4", "kind": "simple", "prompt": "Extract the email address from: 'Contact Maria at maria.lopez@example.com for details.'"}
+{"id": "s5", "kind": "simple", "prompt": "What is the capital of Canada?"}
+{"id": "s6", "kind": "simple", "prompt": "Convert 72 degrees Fahrenheit to Celsius."}
+{"id": "s7", "kind": "simple", "prompt": "What is the plural of 'mouse'?"}
+{"id": "s8", "kind": "simple", "prompt": "Define the word 'ephemeral' in one sentence."}
+{"id": "s9", "kind": "simple", "prompt": "Fix the grammar: 'She don't like apples.'"}
+{"id": "s10", "kind": "simple", "prompt": "What is 15% of 240?"}
+{"id": "s11", "kind": "simple", "prompt": "List three primary colors."}
+{"id": "s12", "kind": "simple", "prompt": "What is the chemical symbol for gold?"}
+{"id": "s13", "kind": "simple", "prompt": "How many days are in a leap year?"}
+{"id": "s14", "kind": "simple", "prompt": "Rewrite this more politely: 'Send me the report now.'"}
+{"id": "s15", "kind": "simple", "prompt": "What does CPU stand for?"}
+{"id": "s16", "kind": "simple", "prompt": "Which planet is closest to the sun?"}
+{"id": "s17", "kind": "simple", "prompt": "Format this date as ISO 8601: March 5, 2026."}
+{"id": "s18", "kind": "simple", "prompt": "What is the opposite of 'generous'?"}
+{"id": "h1", "kind": "hard", "prompt": "Implement an LRU cache in Go with O(1) get and put, and explain the time complexity of each operation."}
+{"id": "h2", "kind": "hard", "prompt": "Design a rate limiter for a public API that must handle bursts. Compare token bucket and sliding window approaches and explain the trade-offs."}
+{"id": "h3", "kind": "hard", "prompt": "Write a Python function that parses a CSV file with quoted fields containing commas, without using the csv module. Handle edge cases."}
+{"id": "h4", "kind": "hard", "prompt": "Explain step by step how a TLS 1.3 handshake works and why it is faster than TLS 1.2."}
+{"id": "h5", "kind": "hard", "prompt": "Refactor this function to remove the race condition and explain why it happens:\n```go\nvar count int\nfunc inc(wg *sync.WaitGroup) { count++; wg.Done() }\n```"}
+{"id": "h6", "kind": "hard", "prompt": "Write a SQL query that returns the top 3 customers by total order value per country, given tables customers(id, name, country) and orders(id, customer_id, amount). Explain how it works."}
+{"id": "h7", "kind": "hard", "prompt": "Analyze the trade-offs between microservices and a modular monolith for a 10-person startup."}
+{"id": "h8", "kind": "hard", "prompt": "Debug this: my Python script uses 100% CPU and never finishes when reading a large file line by line with readlines(). What is wrong and how do I fix it?"}
+{"id": "h9", "kind": "hard", "prompt": "Implement binary search in Rust that returns the insertion index when the target is missing, and write two unit tests."}
+{"id": "h10", "kind": "hard", "prompt": "Design the database schema for a library system with books, members, loans and reservations. Explain the key constraints."}
+{"id": "h11", "kind": "hard", "prompt": "Explain why floating point 0.1 + 0.2 != 0.3 and how to compare floats safely in JavaScript, step by step."}
+{"id": "h12", "kind": "hard", "prompt": "Write a function in TypeScript that deep-merges two objects, handling arrays and nested objects, and explain edge cases."}
+{"id": "h13", "kind": "hard", "prompt": "Compare optimistic and pessimistic locking for an inventory service, with an example of each."}
+{"id": "h14", "kind": "hard", "prompt": "Implement a thread-safe bounded queue in Java and explain how it avoids deadlocks."}
+{"id": "p1", "kind": "paraphrase", "prompt": "What is the meaning of HTTP status 404?"}
+{"id": "p2", "kind": "paraphrase", "prompt": "How do you say 'good morning' in French?"}
+{"id": "p3", "kind": "paraphrase", "prompt": "Which city is the capital of Canada?"}
+{"id": "p4", "kind": "paraphrase", "prompt": "What's the chemical symbol for gold?"}
+{"id": "p5", "kind": "paraphrase", "prompt": "What does the abbreviation CPU stand for?"}
+{"id": "p6", "kind": "paraphrase", "prompt": "Which planet is the closest to the sun?"}
+{"id": "r1", "kind": "repeat", "prompt": "What does HTTP status 404 mean?"}
+{"id": "r2", "kind": "repeat", "prompt": "What is the capital of Canada?"}
+{"id": "r3", "kind": "repeat", "prompt": "What is 15% of 240?"}
+{"id": "r4", "kind": "repeat", "prompt": "List three primary colors."}
+{"id": "r5", "kind": "repeat", "prompt": "What does CPU stand for?"}
+{"id": "r6", "kind": "repeat", "prompt": "Translate 'good morning' into French."}
