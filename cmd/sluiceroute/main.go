@@ -115,14 +115,21 @@ func run() error {
 	return nil
 }
 
-func buildCache(_ context.Context, cfg config.Cache, client *http.Client) (*cache.Cache, func(), error) {
+func buildCache(ctx context.Context, cfg config.Cache, client *http.Client) (*cache.Cache, func(), error) {
 	if cfg.Mode == config.CacheOff {
 		return nil, func() {}, nil
 	}
 	var store cache.Store
+	closeStore := func() {}
 	switch cfg.Store {
 	case config.StoreMemory:
 		store = cache.NewMemoryStore(cfg.MaxEntries, cfg.TTL)
+	case config.StoreRedis:
+		rs, err := cache.NewRedisStore(ctx, cfg.RedisURL, "sluice", cfg.TTL)
+		if err != nil {
+			return nil, nil, err
+		}
+		store, closeStore = rs, func() { _ = rs.Close() }
 	default:
 		return nil, nil, fmt.Errorf("cache store %q is not supported", cfg.Store)
 	}
@@ -130,7 +137,7 @@ func buildCache(_ context.Context, cfg config.Cache, client *http.Client) (*cach
 	if cfg.Mode == config.CacheSemantic {
 		emb = cache.NewHTTPEmbedder(cfg.Embedder, client)
 	}
-	return cache.New(cfg, store, emb), func() {}, nil
+	return cache.New(cfg, store, emb), closeStore, nil
 }
 
 func envOr(key, fallback string) string {
