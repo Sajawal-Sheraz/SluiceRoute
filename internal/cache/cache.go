@@ -245,3 +245,17 @@ func (c *Cache) Put(ctx context.Context, res Result, e Entry) error {
 func (c *Cache) fresh(e *Entry) bool {
 	return c.now().Sub(e.CreatedAt) < c.cfg.TTL
 }
+
+// Pinger is implemented by stores that can report their own health.
+type Pinger interface {
+	Ping(ctx context.Context) error
+}
+
+// Pinger returns the store's health check, if it has one.
+func (c *Cache) Pinger() (Pinger, bool) {
+	if c == nil {
+		return nil, false
+	}
+	p, ok := c.store.(Pinger)
+	return p, ok
+}
