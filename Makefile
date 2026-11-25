@@ -1,6 +1,6 @@
 BIN := bin/sluiceroute
 
-.PHONY: build test lint check run clean bench-chaos bench-cache
+.PHONY: build test lint check run clean bench-chaos bench-cache docker-build docker-up
 
 build:
 	go build -trimpath -ldflags="-s -w" -o $(BIN) ./cmd/sluiceroute
@@ -21,6 +21,12 @@ bench-chaos:
 
 bench-cache:
 	go run ./benchmarks/cacheeval
+
+docker-build:
+	docker build -t sluiceroute .
+
+docker-up:
+	docker compose up --build
 
 clean:
 	rm -rf bin

@@ -1,0 +1,33 @@
+# Configuration used by docker-compose.yml: Ollama on the host, Redis in compose.
+
+listen: ":8080"
+ttft_timeout: 10s         # local models can take seconds to load into memory
+request_timeout: 120s
+baseline_provider: large
+
+providers:
+  - name: small
+    base_url: ${OLLAMA_BASE_URL}
+    model: qwen3:1.7b
+    input_usd_per_1m: 0.15
+    output_usd_per_1m: 0.60
+  - name: large
+    base_url: ${OLLAMA_BASE_URL}
+    model: qwen3:14b
+    input_usd_per_1m: 3.00
+    output_usd_per_1m: 15.00
+
+tiers:
+  fast: [small, large]
+  frontier: [large]
+
+cache:
+  mode: semantic
+  store: redis
+  redis_url: redis://redis:6379/0
+  ttl: 24h
+  similarity: 0.90
+  embedder:
+    base_url: ${OLLAMA_BASE_URL}
+    model: all-minilm
+    timeout: 5s

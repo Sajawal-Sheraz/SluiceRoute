@@ -112,12 +112,15 @@ func TestUnknownFieldIsRejected(t *testing.T) {
 	}
 }
 
-func TestLoadExampleConfig(t *testing.T) {
-	path := filepath.Join("..", "..", "configs", "config.example.yaml")
-	if _, err := os.Stat(path); err != nil {
-		t.Skip("example config not present")
-	}
-	if _, err := Load(path); err != nil {
-		t.Fatalf("example config must be valid: %v", err)
+func TestShippedConfigsAreValid(t *testing.T) {
+	t.Setenv("OLLAMA_BASE_URL", "http://localhost:11434/v1")
+	for _, name := range []string{"config.example.yaml", "config.docker.yaml"} {
+		path := filepath.Join("..", "..", "configs", name)
+		if _, err := os.Stat(path); err != nil {
+			t.Fatalf("%s missing: %v", name, err)
+		}
+		if _, err := Load(path); err != nil {
+			t.Errorf("%s must be valid: %v", name, err)
+		}
 	}
 }

@@ -1,0 +1,6 @@
+.git
+bin
+dist
+benchmarks/results
+*.md
+!README.md
