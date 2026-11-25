@@ -57,13 +57,13 @@ func TestScriptedFaults(t *testing.T) {
 		}
 	}
 
-	resp := post(t, ctx, srv.URL, body)
+	resp := post(t, ctx, srv.URL, body) //nolint:bodyclose // readAll closes it
 	got, err := readAll(t, resp)
 	if err != nil || got != "hello there, general" {
 		t.Fatalf("clean stream: %q, %v", got, err)
 	}
 
-	resp = post(t, ctx, srv.URL, body)
+	resp = post(t, ctx, srv.URL, body) //nolint:bodyclose // readAll closes it
 	if resp.StatusCode != http.StatusOK {
 		t.Fatal("a drop starts as a healthy stream")
 	}
