@@ -1,6 +1,6 @@
 BIN := bin/sluiceroute
 
-.PHONY: build test lint check run clean
+.PHONY: build test lint check run clean bench-chaos
 
 build:
 	go build -trimpath -ldflags="-s -w" -o $(BIN) ./cmd/sluiceroute
@@ -15,6 +15,9 @@ check: lint test
 
 run: build
 	./$(BIN) -config configs/config.example.yaml
+
+bench-chaos:
+	go run ./benchmarks/chaosbench -n 1000 -fault-rate 0.2
 
 clean:
 	rm -rf bin
